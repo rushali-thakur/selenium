@@ -12,8 +12,6 @@ import rahulshettyacademy.pageobjects.LandingPage;
 import rahulshettyacademy.pageobjects.ProductCatalogue;
 
 public class ErrorValidationsTest extends BaseTest{
-	
-	
 	@Test(groups = {"ErrorHandling"},retryAnalyzer =Retry.class)
 	public void errorValidation() throws IOException {
 		landingPage.ApplicationLogin("rushalithakur0522@gmail.com", "1234567889");

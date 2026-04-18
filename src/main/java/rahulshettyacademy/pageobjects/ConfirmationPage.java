@@ -13,10 +13,9 @@ public class ConfirmationPage extends AbstractComponent {
 	
 	WebDriver driver;
 	public ConfirmationPage(WebDriver driver) {
-		super(driver);
-		this.driver=driver;
+		super(driver);//assign driver to abstractClass which is parent class
+		this.driver=driver;//driver assiginig to current class
 		PageFactory.initElements(driver, this);
-		
 	}
 	
 	

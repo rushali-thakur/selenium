@@ -30,8 +30,6 @@ public class BaseTest {
 	public WebDriver driver;
 	public LandingPage landingPage;
 	public WebDriver initializeDriver() throws IOException {
-		
-		
 		Properties prop = new Properties();
 		FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+ "/src/main/java/rahulshettyacademy/Resources/GlobalData.properties");
 		prop.load(fis);

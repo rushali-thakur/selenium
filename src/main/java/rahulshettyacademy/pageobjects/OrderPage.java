@@ -12,28 +12,25 @@ import rahulshettyacademy.AbstractComponents.AbstractComponent;
 import org.openqa.selenium.JavascriptExecutor;
 
 public class OrderPage extends AbstractComponent {
-	WebDriver driver;
-	
-	@FindBy(css=".totalRow button")
-	WebElement checkoutELe;
-	
-	@FindBy(xpath="//tr//td[2]")
-	private List<WebElement> productsName;
-	
-	
-	public OrderPage(WebDriver driver) {
-		super(driver);
-		this.driver=driver;
-		PageFactory.initElements(driver, this);
-		
-	}
-	
-	public Boolean verifyOrderDisplay(String productName) {
+    WebDriver driver;
 
-		Boolean match = productsName.stream().anyMatch(cartProduct -> cartProduct.getText().equalsIgnoreCase(productName));
-		return match;
-	}
+    @FindBy(css = ".totalRow button")
+    WebElement checkoutELe;
+
+    @FindBy(xpath = "//tr//td[2]")
+    private List<WebElement> productsName;
 
 
+    public OrderPage(WebDriver driver) {
+        super(driver);
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
 
+    }
+
+    public Boolean verifyOrderDisplay(String productName) {
+
+        Boolean match = productsName.stream().anyMatch(cartProduct -> cartProduct.getText().equalsIgnoreCase(productName));
+        return match;
+    }
 }

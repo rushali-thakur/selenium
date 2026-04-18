@@ -69,12 +69,5 @@ public class StandAlone {
 		driver.findElement(By.cssSelector(".action__submit")).click();
 		String confirmMsg = driver.findElement(By.xpath("//h1[@class='hero-primary']")).getText();
 		Assert.assertTrue(confirmMsg.equalsIgnoreCase("Thankyou for the order."));
-		
-		
-		
-		
-		
-		
-		
 	}
 }
