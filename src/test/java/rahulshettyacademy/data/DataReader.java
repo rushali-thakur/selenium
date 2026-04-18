@@ -12,18 +12,18 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
-
 public class DataReader {
-@SuppressWarnings("deprecation")
-public  List<HashMap<String, String>> getJsonDataToMap() throws IOException {
-	String jsonContent = FileUtils.readFileToString(new File( System.getProperty("user.dir")+ "src//test//java//rahulshettyacademy//data//PurchaseOrder.json"),
-			StandardCharsets.UTF_8);
-	
-	//string to hashmap jackson databind 
-	ObjectMapper mapper = new ObjectMapper();
-	 List<HashMap<String, String>> data =      mapper.readValue(jsonContent, new TypeReference<List<HashMap<String,String>>>(){});
-	 return data;
-	
-	
-}
+    @SuppressWarnings("deprecation")
+    public List<HashMap<String, String>> getJsonDataToMap() throws IOException {
+        String jsonContent = FileUtils.readFileToString(new File(System.getProperty("user.dir") + "src//test//java//rahulshettyacademy//data//PurchaseOrder.json"),
+                StandardCharsets.UTF_8);
+
+        //string to hashmap jackson databind
+        ObjectMapper mapper = new ObjectMapper();
+        List<HashMap<String, String>> data = mapper.readValue(jsonContent, new TypeReference<List<HashMap<String, String>>>() {
+        });
+        return data;
+
+
+    }
 }

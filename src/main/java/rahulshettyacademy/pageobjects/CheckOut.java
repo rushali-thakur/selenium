@@ -19,7 +19,6 @@ public class CheckOut extends AbstractComponent {
 		super(driver);
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
-
 	}
 
 	@FindBy(xpath = "//*[contains(@class,'action__submit')]")
@@ -38,7 +37,6 @@ public class CheckOut extends AbstractComponent {
 		a.sendKeys(country, countryName).build().perform();
 		waitForElementToAppear(By.xpath("(//section[contains(@class,'ta-results')]//button)[2]"));
 		selectCountry.click();
-		
 	}
 	
 	public ConfirmationPage submitOrder() {

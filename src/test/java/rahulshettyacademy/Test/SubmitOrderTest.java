@@ -30,46 +30,34 @@ import rahulshettyacademy.pageobjects.OrderPage;
 import rahulshettyacademy.pageobjects.ProductCatalogue;
 
 @SuppressWarnings("unused")
-public class SubmitOrderTest extends BaseTest{
-	String productName = "ZARA COAT 3";
-	@Test(dataProvider="getData", groups={"purchase"})
-	public void submitOrder(HashMap<String,String> input) throws IOException {
-		
-		
+public class SubmitOrderTest extends BaseTest {
+    String productName = "ZARA COAT 3";
 
-		ProductCatalogue prductcatalogue = landingPage.ApplicationLogin(input.get("email"), input.get("password"));
-		
-		List<WebElement> products = prductcatalogue.getProductList();
-		prductcatalogue.addProductToCart(input.get("product"));
-		CartPage cartPage = prductcatalogue.gotoCartPage();
-		Boolean match = cartPage.verifyProductDisplay(input.get("product"));
-		Assert.assertTrue(match);
-		CheckOut checkout =cartPage.gotoCheckOut();
-		checkout.selectCountry("india");
-		ConfirmationPage confirmationpage =checkout.submitOrder();
-		String confirmMsg =confirmationpage.getConfirmationMessage();
-		 Assert.assertTrue(confirmMsg.equalsIgnoreCase("Thankyou for the order."));
-		//orders
-		}
-	@Test(dependsOnMethods= {"submitOrder"})
-	public void orderHistory() throws IOException {
-		
-		ProductCatalogue prductcatalogue = landingPage.ApplicationLogin("rushalithakur0522@gmail.com", "123456789");
-		OrderPage orderPage = prductcatalogue.gotoOrderPage();
-		Assert.assertTrue(orderPage.verifyOrderDisplay(productName));
-	}
-	
-	
-	@DataProvider
-	public Object[][] getData() throws IOException {
-		
-		
-		List<HashMap<String, String>> data = getJsonDataToMap( System.getProperty("user.dir")+ "//src//test//java//rahulshettyacademy//data//PurchaseOrder.json");
-		return new Object[][] {{data.get(0)},{data.get(1)}};
-	}
-		
-	
-	
-	
+    @Test(dataProvider = "getData", groups = {"purchase"})
+    public void submitOrder(HashMap<String, String> input) throws IOException {
+        ProductCatalogue prductcatalogue = landingPage.ApplicationLogin(input.get("email"), input.get("password"));
+        List<WebElement> products = prductcatalogue.getProductList();
+        prductcatalogue.addProductToCart(input.get("product"));
+        CartPage cartPage = prductcatalogue.gotoCartPage();
+        Boolean match = cartPage.verifyProductDisplay(input.get("product"));
+        Assert.assertTrue(match);
+        CheckOut checkout = cartPage.gotoCheckOut();
+        checkout.selectCountry("india");
+        ConfirmationPage confirmationpage = checkout.submitOrder();
+        String confirmMsg = confirmationpage.getConfirmationMessage();
+        Assert.assertTrue(confirmMsg.equalsIgnoreCase("Thankyou for the order."));
+        //orders
+    }
+    @Test(dependsOnMethods = {"submitOrder"})
+    public void orderHistory() throws IOException {
 
+        ProductCatalogue prductcatalogue = landingPage.ApplicationLogin("rushalithakur0522@gmail.com", "123456789");
+        OrderPage orderPage = prductcatalogue.gotoOrderPage();
+        Assert.assertTrue(orderPage.verifyOrderDisplay(productName));
+    }
+    @DataProvider
+    public Object[][] getData() throws IOException {
+        List<HashMap<String, String>> data = getJsonDataToMap(System.getProperty("user.dir") + "//src//test//java//rahulshettyacademy//data//PurchaseOrder.json");
+        return new Object[][]{{data.get(0)}, {data.get(1)}};
+    }
 }
