@@ -5,5 +5,6 @@ public class Rushi {
         System.out.println("i am rushali");
         System.out.println("i am rushali");
         System.out.println("i am rushali");
+        System.out.println("i am rushali");
     }
 }
